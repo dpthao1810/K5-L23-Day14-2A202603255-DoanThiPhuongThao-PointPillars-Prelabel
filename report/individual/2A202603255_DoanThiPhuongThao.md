@@ -17,30 +17,34 @@ Tập A gồm `s01f18`, `s02f21` và `s05f36`. Đối chiếu 95 hộp dự đo�
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
 | Gốc | 65 | 0 | 0 | 19,5 |
-| `best_config.json` | — | — | — | — |
+| `best_config.json` | 16 | 4 | 0 | 8,8 |
 
-- Tham số đã đổi trong `best_config.json`: **[Điền sau sweep]**
-- Kết quả leave-one-out: **[Dán các dòng tương ứng từ kết quả sweep]**
-- Độ ổn định trên từng frame và lý do chọn cấu hình: **[Điền sau khi xem leave-one-out]**
+- `score_thr` tăng từ `0.1` lên `0.5`. `min_points` giữ ở `0`.
+- Cả ba lượt leave-one-out đều chọn `score_thr=0.5` và `min_points=0`.
+
+| Frame để riêng | Chi phí khi chấm | Chi phí thấp nhất có thể |
+|---|---:|---:|
+| `s01f18` | 2,1 | 2,1 |
+| `s02f21` | 2,5 | 2,5 |
+| `s05f36` | 4,2 | 4,2 |
+
+Cấu hình đạt chi phí thấp nhất trên cả ba frame để riêng, nên tôi dùng cấu hình này để tạo nhãn dự đoán cho tập B.
 
 ## 3. Trước/sau (bước 8)
 
-<!-- Sau khi chạy pp_compare.py, chèn ảnh thật theo mẫu:
-![So sánh trước và sau](../../d14_2A202603255/compare/TEN_FRAME.jpg)
--->
+![So sánh trước và sau trên frame s01f18](../../d14_2A202603255/compare/s01f18.jpg)
 
-- Mức thay đổi chi phí sửa trên tập A: **[Điền kết quả từ pp_compare.py]**
-- Đối chiếu với dự đoán ở mục 1 dựa trên số hộp xóa, thêm và sửa: **[Điền nhận xét của bạn sau khi xem kết quả]**
+Trên 3 frame tập A, chi phí giảm từ **19,5 xuống 8,8 điểm**, tương đương **55%**. Kết quả phù hợp với dự đoán ở mục 1. Khi tăng `score_thr`, số hộp cần xóa giảm từ 65 xuống 16. Số hộp cần thêm tăng từ 0 lên 4, còn số hộp cần sửa giữ nguyên ở 0. Mức giảm từ việc xóa ít hộp thừa hơn bù được chi phí thêm 4 hộp bị sót.
 
 ## 4. Tập B
 
-Tập B gồm 12 frame theo `frames_B.txt`. Điền bảng sau khi xuất nhãn đã sửa từ CVAT thành `ref_B.json` và chạy lệnh đo công sửa theo hướng dẫn.
+Trên 12 frame, cấu hình đã chọn tạo 153 hộp dự đoán. Tập nhãn tham chiếu có 111 hộp, trong đó 110 hộp ghép được với dự đoán.
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| — | — | — | — |
+| 43 | 1 | 1 | 14,4 |
 
-- Loại hộp tốn công sửa nhất ở tập B: **[Điền theo quan sát khi sửa trên CVAT]**
+Hộp thừa chiếm phần lớn công sửa, với 43 lượt xóa tương ứng 12,9 điểm. Frame `s05f03` có chi phí cao nhất (2,4 điểm), gồm 8 hộp cần xóa.
 
 ## 5. Giới hạn
 
